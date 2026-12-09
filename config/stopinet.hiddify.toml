@@ -1,0 +1,44 @@
+# stop-internet configuration for Hiddify on Windows.
+# Install:
+#   stop-internet-*-setup.exe /CONFIG="C:\Code_Win\go_kill_switch\config\stopinet.hiddify.toml"
+# Or copy to C:\ProgramData\stop-internet\config.toml after install.
+#
+# Regenerate paths with: powershell -File scripts\detect-hiddify.ps1
+# Confirm adapter while VPN/TUN is connected: Get-NetAdapter -IncludeHidden
+
+[tunnel]
+# Current Hiddify/sing-box on this machine creates "tun0" (InterfaceDescription: sing-tun Tunnel),
+# not the older name "HiddifyTunnel". Confirm with: Get-NetAdapter -IncludeHidden
+adapter_name = "tun0"
+# Wintun driver (wintun.sys).
+driver = "Wintun"
+
+[client]
+# Processes that may use the physical NIC to establish / carry the tunnel.
+# On this machine the outbound VPN sockets belong to Hiddify.exe (not only HiddifyCli).
+# If Hiddify.exe is missing here, TunnelOnly blocks the wire link → tun0 flaps / "VPN dead".
+tunnel_apps = [
+  'C:\Program Files\Hiddify\Hiddify.exe',
+  'C:\Program Files\Hiddify\HiddifyCli.exe',
+]
+# Processes that carry system-proxy mode (mixed HTTP/SOCKS on 127.0.0.1:12334).
+proxy_apps = [
+  'C:\Program Files\Hiddify\Hiddify.exe',
+  'C:\Program Files\Hiddify\HiddifyCli.exe',
+]
+
+[direct]
+# Apps allowed on the physical network even when the tunnel is down.
+# Uncomment Hiddify.exe if subscription updates must work while disconnected
+# (provider then sees your real IP for those requests).
+apps = [
+  # 'C:\Program Files\Hiddify\Hiddify.exe',
+]
+
+[network]
+# Developer default: LAN allowed. stop-internet still blocks DNS to the LAN resolver.
+allow_lan = true
+
+[normal_mode]
+# Timed "normal internet" from the tray (minutes). 0 = until reboot.
+durations_min = [15, 60, 0]

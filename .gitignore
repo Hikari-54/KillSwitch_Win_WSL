@@ -1,0 +1,7 @@
+.cache/
+docs/_spike*
+docs/_hv-*
+docs/_fix*
+docs/_wsl-*
+*.local.toml
+.DS_Store

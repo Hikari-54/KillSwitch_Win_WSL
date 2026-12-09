@@ -1,0 +1,14 @@
+# Append to ~/.ssh/config (needs: sudo apt install netcat-openbsd)
+#
+# Corporate / direct hosts go FIRST with ProxyCommand none.
+# Then Host * sends everything else through Hiddify SOCKS on the Windows host.
+
+# Host corp-bastion.example
+#   HostName 10.x.x.x
+#   ProxyCommand none
+#   # IdentityFile ~/.ssh/id_ed25519
+
+Host *
+  ProxyCommand nc -X 5 -x 127.0.0.1:12334 %h %p
+  # Optional: reduce password prompts hanging when proxy is down
+  ConnectTimeout 15

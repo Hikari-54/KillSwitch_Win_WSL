@@ -1,0 +1,10 @@
+# /etc/apt/apt.conf.d/95hiddify-proxy  (create with sudo)
+#
+# Acquire::http::Proxy "http://127.0.0.1:12334/";
+# Acquire::https::Proxy "http://127.0.0.1:12334/";
+#
+# One-liner:
+#   printf '%s\n' 'Acquire::http::Proxy "http://127.0.0.1:12334/";' 'Acquire::https::Proxy "http://127.0.0.1:12334/";' | sudo tee /etc/apt/apt.conf.d/95hiddify-proxy
+#
+# Remove:
+#   sudo rm -f /etc/apt/apt.conf.d/95hiddify-proxy
